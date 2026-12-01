@@ -112,7 +112,8 @@ class MDB2_Iterator implements Iterator
     /**
      * return a row of data
      *
-     * @return void
+     * @return array|object|null|false the row in the fetch mode, null at the
+     *                                  end of the result set, false on failure
      * @access public
      */
     #[\ReturnTypeWillChange]
