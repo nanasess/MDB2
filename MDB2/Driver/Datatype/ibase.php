@@ -300,7 +300,7 @@ class MDB2_Driver_Datatype_ibase extends MDB2_Driver_Datatype_Common
      * @return mixed length on success, a MDB2 error on failure
      * @access protected
      */
-    function _readLOB(&$lob, $length)
+    function _readLOB($lob, $length)
     {
         $data = @ibase_blob_get($lob['handle'], $length);
         if (!is_string($data)) {
