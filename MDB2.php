@@ -4594,6 +4594,7 @@ class MDB2_Statement_Common
     var $limit;
     var $offset;
     var $is_manip;
+    var $last_query;
 
     // }}}
     // {{{ constructor: function __construct($db, $statement, $positions, $query, $types, $result_types, $is_manip = false, $limit = null, $offset = null)

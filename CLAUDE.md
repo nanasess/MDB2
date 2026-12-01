@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a fork of the archived `pear/MDB2` (`nanasess/MDB2`, Composer package `nanasess/mdb2`). Its main consumer is EC-CUBE 2 (`SC_Query`), and the test suite connects with the same options EC-CUBE 2 uses (`persistent => false`, `result_buffering => false`, `setCharset('utf8')`, `MDB2_FETCHMODE_ASSOC`). Work here is mostly keeping up with newer PHP versions (7.4 to 8.5) and fixing bugs, not adding features.
+This is a fork of the archived `pear/MDB2` (`nanasess/MDB2`, Composer package `nanasess/mdb2`). Its main consumer is EC-CUBE 2 (`SC_Query`), and the test suite connects with the same options EC-CUBE 2 uses (`persistent => false`, `result_buffering => false`, `setCharset('utf8')`, `MDB2_FETCHMODE_ASSOC`). Work here is mostly keeping up with newer PHP versions (7.4 to 8.6) and fixing bugs, not adding features.
 
 - Always pass `-R nanasess/MDB2` to `gh`. Without it, `gh` targets the parent repository and fails with `Repository was archived so is read-only`.
 - Keep `php: >=5.3.0` in `composer.json` and the PSR-0 + `include-path` loading. Don't bring newer syntax (namespaces, type declarations, short array syntax) into `MDB2.php` or `MDB2/`. The test code uses things like `: void` only because PHPUnit 9.6 requires them.
@@ -25,8 +25,9 @@ MDB2_TEST_DSN=mysqli://root:password@127.0.0.1:23306/mdb2_test vendor/bin/phpuni
 
 - The `MDB2_TEST_DSN` environment variable selects the database under test. Change the ports with `MDB2_PGSQL_PORT` / `MDB2_MYSQL_PORT`. Avoid 13306 / 15432, which are taken by another project's containers.
 - If the local PHP lacks the `pgsql` extension, run the tests in a Docker PHP image. The official PHP 7.4 / 8.0 images (bullseye) return 404 from apt unless `debian-security` is removed from the apt sources.
-- There is no lint or static analysis configuration. CI (`.github/workflows/tests.yml`) runs PHPUnit across a matrix of PHP 7.4 to 8.5 × pgsql (postgres:16) / mysqli (mysql:8.0) / sqlite3. It can also be started with `workflow_dispatch`.
-- `phpunit.xml.dist` enables `failOnWarning` / `failOnRisky` and disables `convertDeprecationsToExceptions`, so a PHP warning fails the test.
+- There is no lint or static analysis configuration. CI (`.github/workflows/tests.yml`) runs PHPUnit across a matrix of PHP 7.4 to 8.6 × pgsql (postgres:16) / mysqli (mysql:8.0) / sqlite3. It can also be started with `workflow_dispatch`.
+- `phpunit.xml.dist` enables `failOnWarning` / `failOnRisky` and `convertDeprecationsToExceptions`, so a PHP warning or deprecation fails the test. Fix deprecations in a way that still parses on PHP 5.3: guard with `null !== $x` instead of `??`, and put `#[\ReturnTypeWillChange]` on its own line (older versions read it as a `#` comment).
+- Tests only reach the three tested drivers. To find deprecations elsewhere, run `php -d error_reporting=-1 -l` over every file on the newest PHP (compile-time ones such as non-canonical casts) and PHPStan level 0 (`property.notFound` finds dynamic properties, `method.tentativeReturnType` finds internal interface return types). Rector's PHP sets only catch renamed casts and functions, and their other rules need newer syntax.
 
 ## Architecture
 
@@ -63,7 +64,7 @@ MDB2_TEST_DSN=mysqli://root:password@127.0.0.1:23306/mdb2_test vendor/bin/phpuni
 
 ## Releases
 
-- Before a release, check the changes since the previous tag for security regressions: run the same hostile values (quotes, backslashes, comments, NUL bytes, multibyte characters ending in 0x5C, values such as `x LIMIT 1` or `a where true) --`) through `quote()`, `matchPattern()` and `setLimit()` on the previous tag and on `master`, on PHP 7.4 and 8.5 × pgsql / mysqli / sqlite3, and compare the results. Every difference must be stricter, not looser.
+- Before a release, check the changes since the previous tag for security regressions: run the same hostile values (quotes, backslashes, comments, NUL bytes, multibyte characters ending in 0x5C, values such as `x LIMIT 1` or `a where true) --`) through `quote()`, `matchPattern()` and `setLimit()` on the previous tag and on `master`, on PHP 7.4 and 8.6 × pgsql / mysqli / sqlite3, and compare the results. Every difference must be stricter, not looser.
 - Bump the minor version when a release changes behavior (e.g. a value that was accepted now returns an `MDB2_Error`), and the patch version otherwise.
 - Lightweight tags are `X.Y.Z` (no `v`). GitHub Release titles are `vX.Y.Z`.
 - Write release notes in English. Translate any Japanese PR titles that `--generate-notes` produces.

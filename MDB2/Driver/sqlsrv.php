@@ -59,6 +59,8 @@ class MDB2_Driver_sqlsrv extends MDB2_Driver_Common
 
     var $connection = null;
 
+    var $result;
+
     // }}}
     // {{{ constructor
 
@@ -762,6 +764,16 @@ class MDB2_Driver_sqlsrv extends MDB2_Driver_Common
  */
 class MDB2_Result_sqlsrv extends MDB2_Result_Common
 {
+    // {{{ properties
+
+    var $cursor;
+    var $rows;
+    var $rowcnt;
+    var $numFields;
+    var $fieldMeta;
+    var $numRowsAffected;
+
+    // }}}
     // {{{ constructor: function __construct($db, $result, $limit = 0, $offset = 0)
 
     /**

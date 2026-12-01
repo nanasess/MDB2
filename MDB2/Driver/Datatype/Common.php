@@ -144,12 +144,12 @@ class MDB2_Driver_Datatype_Common extends MDB2_Module_Common
     {
         $types = is_array($types) ? $types : array($types);
         foreach ($types as $key => $type) {
-            if (!isset($this->valid_default_values[$type])) {
+            if (null === $type || !isset($this->valid_default_values[$type])) {
                 $db = $this->getDBInstance();
                 if (MDB2::isError($db)) {
                     return $db;
                 }
-                if (empty($db->options['datatype_map'][$type])) {
+                if (null === $type || empty($db->options['datatype_map'][$type])) {
                     return $db->raiseError(MDB2_ERROR_UNSUPPORTED, null, null,
                         $type.' for '.$key.' is not a supported column type', __FUNCTION__);
                 }
@@ -185,7 +185,7 @@ class MDB2_Driver_Datatype_Common extends MDB2_Module_Common
         case 'decimal':
             return $value;
         case 'float':
-            return doubleval($value);
+            return floatval($value);
         case 'date':
             return $value;
         case 'time':
@@ -239,7 +239,7 @@ class MDB2_Driver_Datatype_Common extends MDB2_Module_Common
         if (MDB2::isError($db)) {
             return $db;
         }
-        if (!empty($db->options['datatype_map'][$type])) {
+        if (null !== $type && !empty($db->options['datatype_map'][$type])) {
             $type = $db->options['datatype_map'][$type];
             if (!empty($db->options['datatype_map_callback'][$type])) {
                 $parameter = array('type' => $type, 'value' => $value, 'rtrim' => $rtrim);
@@ -347,7 +347,7 @@ class MDB2_Driver_Datatype_Common extends MDB2_Module_Common
             return $db;
         }
 
-        if (!empty($db->options['datatype_map'][$type])) {
+        if (null !== $type && !empty($db->options['datatype_map'][$type])) {
             $type = $db->options['datatype_map'][$type];
             if (!empty($db->options['datatype_map_callback'][$type])) {
                 $parameter = array('type' => $type, 'name' => $name, 'field' => $field);
@@ -883,7 +883,7 @@ class MDB2_Driver_Datatype_Common extends MDB2_Module_Common
             if (MDB2::isError($db)) {
                 return $db;
             }
-            if (!empty($db->options['datatype_map_callback'][$type])) {
+            if (null !== $type && !empty($db->options['datatype_map_callback'][$type])) {
                 $parameter = array('current' => $current, 'previous' => $previous);
                 $change =  call_user_func_array($db->options['datatype_map_callback'][$type], array(&$db, __FUNCTION__, $parameter));
                 return $change;
@@ -1856,7 +1856,7 @@ class MDB2_Driver_Datatype_Common extends MDB2_Module_Common
             return $db;
         }
 
-        if (!empty($db->options['datatype_map'][$type])) {
+        if (null !== $type && !empty($db->options['datatype_map'][$type])) {
             $type = $db->options['datatype_map'][$type];
             if (!empty($db->options['datatype_map_callback'][$type])) {
                 $parameter = array('type' => $type);

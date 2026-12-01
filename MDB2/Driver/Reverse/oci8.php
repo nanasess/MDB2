@@ -387,12 +387,12 @@ class MDB2_Driver_Reverse_oci8 extends MDB2_Driver_Reverse_Common
         }
 
         $definition = array(
-            'primary' => (boolean)$row['primary'],
-            'unique'  => (boolean)$row['unique'],
-            'foreign' => (boolean)$row['foreign'],
-            'check'   => (boolean)$row['check'],
-            'deferrable' => (boolean)$row['deferrable'],
-            'initiallydeferred' => (boolean)$row['initiallydeferred'],
+            'primary' => (bool)$row['primary'],
+            'unique'  => (bool)$row['unique'],
+            'foreign' => (bool)$row['foreign'],
+            'check'   => (bool)$row['check'],
+            'deferrable' => (bool)$row['deferrable'],
+            'initiallydeferred' => (bool)$row['initiallydeferred'],
             'ondelete' => $row['ondelete'],
             'onupdate' => $row['onupdate'],
             'match'    => $row['match'],

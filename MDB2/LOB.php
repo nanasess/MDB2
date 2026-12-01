@@ -79,6 +79,14 @@ class MDB2_LOB
      */
     var $lob_index;
 
+    /**
+     * stream context, set by PHP when the stream wrapper is used
+     *
+     * @var resource
+     * @access public
+     */
+    var $context;
+
     // {{{ stream_open()
 
     /**

@@ -156,7 +156,7 @@ class MDB2_Driver_Reverse_pgsql extends MDB2_Driver_Reverse_Common
             }
         }
         $autoincrement = false;
-        if (preg_match("/nextval\('([^']+)'/", $column['default'], $nextvals)) {
+        if (null !== $column['default'] && preg_match("/nextval\('([^']+)'/", $column['default'], $nextvals)) {
             $autoincrement = true;
         }
         $definition[0] = array('notnull' => $notnull, 'nativetype' => $column['type']);
@@ -351,17 +351,17 @@ class MDB2_Driver_Reverse_pgsql extends MDB2_Driver_Reverse_Common
         $row = array_change_key_case($row, CASE_LOWER);
 
         $definition = array(
-            'primary' => (boolean)$row['primary'],
-            'unique'  => (boolean)$row['unique'],
-            'foreign' => (boolean)$row['foreign'],
-            'check'   => (boolean)$row['check'],
+            'primary' => (bool)$row['primary'],
+            'unique'  => (bool)$row['unique'],
+            'foreign' => (bool)$row['foreign'],
+            'check'   => (bool)$row['check'],
             'fields'  => array(),
             'references' => array(
                 'table'  => $row['references_table'],
                 'fields' => array(),
             ),
-            'deferrable' => (boolean)$row['deferrable'],
-            'initiallydeferred' => (boolean)$row['initiallydeferred'],
+            'deferrable' => (bool)$row['deferrable'],
+            'initiallydeferred' => (bool)$row['initiallydeferred'],
             'onupdate' => $row['onupdate'],
             'ondelete' => $row['ondelete'],
             'match'    => $row['match'],

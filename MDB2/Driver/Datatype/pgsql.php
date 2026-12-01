@@ -75,7 +75,7 @@ class MDB2_Driver_Datatype_pgsql extends MDB2_Driver_Datatype_Common
         case 'boolean':
             return ($value == 'f')? false : !empty($value);
         case 'float':
-            return doubleval($value);
+            return floatval($value);
         case 'date':
             return $value;
         case 'time':
@@ -563,7 +563,7 @@ class MDB2_Driver_Datatype_pgsql extends MDB2_Driver_Datatype_Common
             return $db;
         }
 
-        if (!empty($db->options['datatype_map'][$type])) {
+        if (null !== $type && !empty($db->options['datatype_map'][$type])) {
             $type = $db->options['datatype_map'][$type];
             if (!empty($db->options['datatype_map_callback'][$type])) {
                 $parameter = array('type' => $type);
