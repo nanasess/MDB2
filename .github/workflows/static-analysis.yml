@@ -1,0 +1,57 @@
+name: Static analysis
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-analysis:
+    name: Deprecations (PHP ${{ matrix.php }})
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        # The newest PHP version, which has the most deprecations
+        php: [ '8.6' ]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      # Compile-time deprecations, in every file including the untested drivers
+      - name: Lint
+        run: |
+          status=0
+          for f in MDB2.php $(find MDB2 tests -name '*.php' | sort); do
+            out=$(php -d error_reporting=-1 -d display_errors=1 -l "$f" 2>&1) || status=1
+            if printf '%s\n' "$out" | grep -q 'Deprecated'; then
+              printf '%s\n' "$out"
+              status=1
+            fi
+          done
+          exit $status
+
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=github
+
+      - name: Rector
+        run: vendor/bin/rector process --dry-run --no-progress-bar

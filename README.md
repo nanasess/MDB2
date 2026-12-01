@@ -90,9 +90,12 @@ vendor/bin/phpunit                    # in-memory SQLite
 docker compose up -d --wait           # PostgreSQL and MySQL
 MDB2_TEST_DSN=pgsql://postgres:password@127.0.0.1:25432/mdb2_test vendor/bin/phpunit
 MDB2_TEST_DSN=mysqli://root:password@127.0.0.1:23306/mdb2_test vendor/bin/phpunit
+
+composer phpstan                      # PHPStan (level 0, PHP 8.6)
+composer rector                       # Rector (deprecations only, dry run)
 ```
 
-CI runs the tests on every PHP version from 7.4 to 8.6 with each of the three tested drivers.
+CI runs the tests on every PHP version from 7.4 to 8.6 with each of the three tested drivers. It also checks the newest PHP version for deprecations with `php -l`, PHPStan and Rector, which reach the drivers the tests don't.
 
 ## Security
 

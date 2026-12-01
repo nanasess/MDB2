@@ -1,0 +1,18 @@
+# PHPStan runs at level 0 against PHP 8.6 to catch deprecations that the tests
+# can't reach, for example in the untested drivers: dynamic properties
+# (property.notFound), return types of internal interfaces
+# (method.tentativeReturnType) and non-canonical casts (cast.deprecated).
+# The errors that were already there are in phpstan-baseline.neon.
+includes:
+    - phpstan-baseline.neon
+
+parameters:
+    level: 0
+    phpVersion: 80600
+    paths:
+        - MDB2.php
+        - MDB2
+        - tests
+    bootstrapFiles:
+        # composer's include-path, so that require_once 'MDB2/...' resolves
+        - vendor/autoload.php

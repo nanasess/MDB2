@@ -21,13 +21,18 @@ vendor/bin/phpunit --filter testQueryAll
 docker compose up -d --wait
 MDB2_TEST_DSN=pgsql://postgres:password@127.0.0.1:25432/mdb2_test vendor/bin/phpunit
 MDB2_TEST_DSN=mysqli://root:password@127.0.0.1:23306/mdb2_test vendor/bin/phpunit
+
+composer phpstan                     # PHPStan level 0 against PHP 8.6, with phpstan-baseline.neon
+composer rector                      # Rector dry run, deprecation rules only
 ```
 
 - The `MDB2_TEST_DSN` environment variable selects the database under test. Change the ports with `MDB2_PGSQL_PORT` / `MDB2_MYSQL_PORT`. Avoid 13306 / 15432, which are taken by another project's containers.
 - If the local PHP lacks the `pgsql` extension, run the tests in a Docker PHP image. The official PHP 7.4 / 8.0 images (bullseye) return 404 from apt unless `debian-security` is removed from the apt sources.
-- There is no lint or static analysis configuration. CI (`.github/workflows/tests.yml`) runs PHPUnit across a matrix of PHP 7.4 to 8.6 × pgsql (postgres:16) / mysqli (mysql:8.0) / sqlite3. It can also be started with `workflow_dispatch`.
+- CI (`.github/workflows/tests.yml`) runs PHPUnit across a matrix of PHP 7.4 to 8.6 × pgsql (postgres:16) / mysqli (mysql:8.0) / sqlite3. `.github/workflows/static-analysis.yml` checks the newest PHP version for deprecations with `php -d error_reporting=-1 -l` over every file, PHPStan and Rector. Both can be started with `workflow_dispatch`.
 - `phpunit.xml.dist` enables `failOnWarning` / `failOnRisky` and `convertDeprecationsToExceptions`, so a PHP warning or deprecation fails the test. Fix deprecations in a way that still parses on PHP 5.3: guard with `null !== $x` instead of `??`, and put `#[\ReturnTypeWillChange]` on its own line (older versions read it as a `#` comment).
-- Tests only reach the three tested drivers. To find deprecations elsewhere, run `php -d error_reporting=-1 -l` over every file on the newest PHP (compile-time ones such as non-canonical casts) and PHPStan level 0 (`property.notFound` finds dynamic properties, `method.tentativeReturnType` finds internal interface return types). Rector's PHP sets only catch renamed casts and functions, and their other rules need newer syntax.
+- The tests only reach the three tested drivers, so the static analysis covers the rest. `php -l` finds compile-time deprecations such as non-canonical casts. PHPStan (`phpstan.neon.dist`) finds dynamic properties (`property.notFound`), return types of internal interfaces (`method.tentativeReturnType`) and incompatible method signatures, which are fatal on PHP 8. Rector (`rector.php`) finds renamed functions such as `doubleval()`. Null array offsets are found by neither, only by the tests.
+- `rector.php` lists its rules one by one. The PHP sets also rewrite code into newer syntax, which the library can't use. When a new PHP version comes out, add the rules from its set whose output still parses on PHP 5.3, and raise `withPhpVersion()` (the newest PHP to check against, not the oldest supported; each rule only runs when that version has the deprecation). Raise `phpVersion` in `phpstan.neon.dist` and the PHP version in `static-analysis.yml` at the same time.
+- `phpstan-baseline.neon` holds errors that were already there, mostly functions of extensions removed in PHP 8 (`mysql_*`, `mssql_*`, `ibase_*`, ...). Don't add new deprecations to it; regenerate it with `vendor/bin/phpstan analyse --generate-baseline phpstan-baseline.neon` only after fixing errors.
 
 ## Architecture
 

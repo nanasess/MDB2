@@ -1,0 +1,499 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property \$this\(MDB2_Driver_Common\)\:\:\$_default_error_options\.$#'
+			identifier: property.notFound
+			count: 1
+			path: MDB2.php
+
+		-
+			message: '#^Cannot unset offset null on int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: unset.offset
+			count: 1
+			path: MDB2.php
+
+		-
+			message: '#^Cannot unset property MDB2_Driver_Common\:\:\$db_index because it might have hooks in a subclass\.$#'
+			identifier: unset.possiblyHookedProperty
+			count: 1
+			path: MDB2.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: MDB2.php
+
+		-
+			message: '#^Access to an undefined property MDB2_Driver_Datatype_Common\:\:\$function\.$#'
+			identifier: property.notFound
+			count: 2
+			path: MDB2/Driver/Datatype/Common.php
+
+		-
+			message: '#^Undefined variable\: \$clob_value$#'
+			identifier: variable.undefined
+			count: 1
+			path: MDB2/Driver/Datatype/ibase.php
+
+		-
+			message: '#^Undefined variable\: \$connection$#'
+			identifier: variable.undefined
+			count: 3
+			path: MDB2/Driver/Datatype/ibase.php
+
+		-
+			message: '#^Method MDB2_Driver_Datatype_oci8\:\:getTypeDeclaration\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: MDB2/Driver/Datatype/oci8.php
+
+		-
+			message: '#^Undefined variable\: \$clob_value$#'
+			identifier: variable.undefined
+			count: 1
+			path: MDB2/Driver/Datatype/oci8.php
+
+		-
+			message: '#^Method MDB2_Driver_Datatype_pgsql\:\:getTypeDeclaration\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: MDB2/Driver/Datatype/pgsql.php
+
+		-
+			message: '#^Access to an undefined property MDB2_Driver_Manager_ibase\:\:\$db\.$#'
+			identifier: property.notFound
+			count: 1
+			path: MDB2/Driver/Manager/ibase.php
+
+		-
+			message: '#^Access to an undefined property MDB2_Driver_Manager_oci8\:\:\$db\.$#'
+			identifier: property.notFound
+			count: 1
+			path: MDB2/Driver/Manager/oci8.php
+
+		-
+			message: '#^Undefined variable\: \$php_errormsg$#'
+			identifier: variable.undefined
+			count: 1
+			path: MDB2/Driver/Manager/sqlite.php
+
+		-
+			message: '#^Undefined variable\: \$php_errormsg$#'
+			identifier: variable.undefined
+			count: 1
+			path: MDB2/Driver/Manager/sqlite3.php
+
+		-
+			message: '#^Function mssql_field_length not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mssql.php
+
+		-
+			message: '#^Function mssql_field_name not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mssql.php
+
+		-
+			message: '#^Function mssql_field_type not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mssql.php
+
+		-
+			message: '#^Function mssql_num_fields not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mssql.php
+
+		-
+			message: '#^Function mysql_field_flags not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mysql.php
+
+		-
+			message: '#^Function mysql_field_len not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mysql.php
+
+		-
+			message: '#^Function mysql_field_name not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mysql.php
+
+		-
+			message: '#^Function mysql_field_table not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mysql.php
+
+		-
+			message: '#^Function mysql_field_type not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mysql.php
+
+		-
+			message: '#^Function mysql_num_fields not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/mysql.php
+
+		-
+			message: '#^Undefined variable\: \$column_name$#'
+			identifier: variable.undefined
+			count: 2
+			path: MDB2/Driver/Reverse/oci8.php
+
+		-
+			message: '#^Function mssql_field_length not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/odbc.php
+
+		-
+			message: '#^Function mssql_field_name not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/odbc.php
+
+		-
+			message: '#^Function mssql_field_type not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/odbc.php
+
+		-
+			message: '#^Function mssql_num_fields not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/Reverse/odbc.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: MDB2/Driver/fbsql.php
+
+		-
+			message: '#^Undefined variable\: \$rtrim$#'
+			identifier: variable.undefined
+			count: 2
+			path: MDB2/Driver/fbsql.php
+
+		-
+			message: '#^Function ibase_prepare invoked with 2 parameters, 3 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: MDB2/Driver/ibase.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: MDB2/Driver/ibase.php
+
+		-
+			message: '#^Function mssql_close not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_data_seek not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_fetch_assoc not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_fetch_row not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_field_name not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_free_result not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_get_last_message not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_next_result not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_num_fields not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_num_rows not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_query not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_result not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_rows_affected not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mssql_select_db not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: MDB2/Driver/mssql.php
+
+		-
+			message: '#^Function mysql_affected_rows not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_close not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_data_seek not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_errno not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_error not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_fetch_assoc not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_fetch_row not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_field_name not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_free_result not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_get_client_info not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_get_server_info not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_num_fields not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_num_rows not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_real_escape_string not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Function mysql_select_db not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: MDB2/Driver/mysql.php
+
+		-
+			message: '#^Result of function mysqli_free_result \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: MDB2/Driver/mysqli.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: MDB2/Driver/mysqli.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: MDB2/Driver/oci8.php
+
+		-
+			message: '#^Function odbc_data_seek not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/odbc.php
+
+		-
+			message: '#^Function odbc_rows_affected not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/odbc.php
+
+		-
+			message: '#^Function odbc_select_db not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/odbc.php
+
+		-
+			message: '#^Result of function odbc_close \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: MDB2/Driver/odbc.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: MDB2/Driver/odbc.php
+
+		-
+			message: '#^Call to an undefined method MDB2_Statement_pgsql\:\:getDBInstance\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: MDB2/Driver/pgsql.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: MDB2/Driver/pgsql.php
+
+		-
+			message: '#^Function each not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: MDB2/Driver/querysim.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: MDB2/Driver/querysim.php
+
+		-
+			message: '#^Undefined variable\: \$detchmode$#'
+			identifier: variable.undefined
+			count: 1
+			path: MDB2/Driver/querysim.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: MDB2/Driver/sqlite.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: MDB2/Driver/sqlite3.php
+
+		-
+			message: '#^Function array_to_obj not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: MDB2/Driver/sqlsrv.php
+
+		-
+			message: '#^Result of method MDB2_Driver_Common\:\:debug\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: MDB2/Driver/sqlsrv.php
+
+		-
+			message: '#^Method MDB2_LOB\:\:stream_read\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: MDB2/LOB.php
+
+		-
+			message: '#^Method MDB2_LOB\:\:stream_tell\(\) should return int but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: MDB2/LOB.php
