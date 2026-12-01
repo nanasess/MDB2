@@ -82,6 +82,7 @@ class MDB2_Iterator implements Iterator
      * @return void
      * @access public
      */
+    #[\ReturnTypeWillChange]
     public function seek($rownum)
     {
         $this->row = null;
@@ -99,6 +100,7 @@ class MDB2_Iterator implements Iterator
      * @return void
      * @access public
      */
+    #[\ReturnTypeWillChange]
     public function next()
     {
         $this->row = null;
@@ -113,6 +115,7 @@ class MDB2_Iterator implements Iterator
      * @return void
      * @access public
      */
+    #[\ReturnTypeWillChange]
     public function current()
     {
         if (null === $this->row) {
@@ -134,6 +137,7 @@ class MDB2_Iterator implements Iterator
      * @return bool true/false, false is also returned on failure
      * @access public
      */
+    #[\ReturnTypeWillChange]
     public function valid()
     {
         return (bool)$this->current();
@@ -167,6 +171,7 @@ class MDB2_Iterator implements Iterator
      * @return int|bool|MDB2_Error true on success, false|MDB2_Error if result is invalid
      * @access public
      */
+    #[\ReturnTypeWillChange]
     public function key()
     {
         if ($this->result) {
@@ -184,6 +189,7 @@ class MDB2_Iterator implements Iterator
      * @return void
      * @access public
      */
+    #[\ReturnTypeWillChange]
     public function rewind()
     {
     }
@@ -218,6 +224,7 @@ class MDB2_BufferedIterator extends MDB2_Iterator implements SeekableIterator
      * @return bool|MDB2_Error true on success, false|MDB2_Error if result is invalid
      * @access public
      */
+    #[\ReturnTypeWillChange]
     public function valid()
     {
         if ($this->result) {
@@ -252,6 +259,7 @@ class MDB2_BufferedIterator extends MDB2_Iterator implements SeekableIterator
      * @return void
      * @access public
      */
+    #[\ReturnTypeWillChange]
     public function rewind()
     {
         $this->seek(0);

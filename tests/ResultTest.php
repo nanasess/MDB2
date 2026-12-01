@@ -86,6 +86,18 @@ class ResultTest extends TestCase
         }
     }
 
+    public function testIterator()
+    {
+        require_once 'MDB2/Iterator.php';
+        $this->populateUsers();
+        $result = $this->assertNotError($this->db->query('SELECT id FROM mdb2_users ORDER BY id', array('id' => 'integer')));
+        $ids = array();
+        foreach (new \MDB2_Iterator($result) as $row) {
+            $ids[] = $row['id'];
+        }
+        $this->assertSame(array(1, 2, 3), $ids);
+    }
+
     public function testMultipleOpenResults()
     {
         $this->populateUsers();

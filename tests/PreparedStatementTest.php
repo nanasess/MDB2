@@ -44,6 +44,35 @@ class PreparedStatementTest extends TestCase
         $stmt->free();
     }
 
+    /**
+     * EC-CUBE 2 prepares statements without types. On mysqli a manip
+     * statement is a native prepared statement, and a missing type used to
+     * reach the datatype map as a null array offset (#24).
+     */
+    public function testManipWithoutTypes()
+    {
+        $stmt = $this->assertNotError($this->db->prepare(
+            'INSERT INTO mdb2_users (id, name) VALUES (?, ?)',
+            null,
+            MDB2_PREPARE_MANIP
+        ));
+        $this->assertSame(1, $stmt->execute(array(1, 'name1')));
+        $stmt->free();
+
+        $stmt = $this->assertNotError($this->db->prepare(
+            'INSERT INTO mdb2_users (id, name) VALUES (?, ?)',
+            array('integer', null),
+            MDB2_PREPARE_MANIP
+        ));
+        $this->assertSame(1, $stmt->execute(array(2, 'name2')));
+        $stmt->free();
+
+        $this->assertSame(
+            array('name1', 'name2'),
+            $this->db->queryCol('SELECT name FROM mdb2_users ORDER BY id')
+        );
+    }
+
     public function testExecuteMultipleTimes()
     {
         $stmt = $this->assertNotError($this->db->prepare(

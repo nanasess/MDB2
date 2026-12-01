@@ -373,12 +373,12 @@ class MDB2_Driver_Reverse_sqlsrv extends MDB2_Driver_Reverse_Common
                 $constraint_name . ' is not an existing table constraint', __FUNCTION__);
         }
 
-        $definition['primary'] = (boolean)$lastrow['primary'];
-        $definition['unique']  = (boolean)$lastrow['unique'];
-        $definition['foreign'] = (boolean)$lastrow['foreign'];
-        $definition['check']   = (boolean)$lastrow['check'];
-        $definition['deferrable'] = (boolean)$lastrow['deferrable'];
-        $definition['initiallydeferred'] = (boolean)$lastrow['initiallydeferred'];
+        $definition['primary'] = (bool)$lastrow['primary'];
+        $definition['unique']  = (bool)$lastrow['unique'];
+        $definition['foreign'] = (bool)$lastrow['foreign'];
+        $definition['check']   = (bool)$lastrow['check'];
+        $definition['deferrable'] = (bool)$lastrow['deferrable'];
+        $definition['initiallydeferred'] = (bool)$lastrow['initiallydeferred'];
         $definition['onupdate'] = $lastrow['onupdate'];
         $definition['ondelete'] = $lastrow['ondelete'];
         $definition['match']    = $lastrow['match'];

@@ -215,6 +215,11 @@
  */
 class MDB2_Driver_querysim extends MDB2_Driver_Common
 {
+    // {{{ properties
+
+    var $next_limit;
+    var $next_offset;
+
     // }}}
     // {{{ constructor
 

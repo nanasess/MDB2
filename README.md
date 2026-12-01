@@ -10,7 +10,7 @@ The original [pear/MDB2](https://github.com/pear/MDB2) repository is archived. T
 
 ## Requirements
 
-- PHP 7.4 to 8.5 are tested in CI. `composer.json` still allows PHP 5.3 and later, and the library code keeps to that syntax.
+- PHP 7.4 to 8.6 are tested in CI. `composer.json` still allows PHP 5.3 and later, and the library code keeps to that syntax.
 - The PHP extension for your database (`pgsql`, `mysqli` or `sqlite3`) and `mbstring`.
 
 ### Drivers
@@ -92,7 +92,7 @@ MDB2_TEST_DSN=pgsql://postgres:password@127.0.0.1:25432/mdb2_test vendor/bin/php
 MDB2_TEST_DSN=mysqli://root:password@127.0.0.1:23306/mdb2_test vendor/bin/phpunit
 ```
 
-CI runs the tests on every PHP version from 7.4 to 8.5 with each of the three tested drivers.
+CI runs the tests on every PHP version from 7.4 to 8.6 with each of the three tested drivers.
 
 ## Security
 
